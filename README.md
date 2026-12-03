@@ -50,8 +50,12 @@ the contact exception to a domain allowlist.
 Release notes must distinguish documentation updates from application releases.
 Only verified, released application changes belong in application entries, with
 an application version, release date, and New/Fixed sections. Do not fabricate
-application history. Automatic release-note publication is pending workflow
-approval; this change does not enable it.
+application history. A documentation build is not evidence of an application
+release. The approved verified publisher can update `docs/user/release-notes.md`
+and `docs/user/release-history.json` after the corresponding application release
+has been independently verified. Keep the reviewed Markdown and JSON history
+when present in sync, and run the existing builder and tests before publication.
+This does not automatically import release history from other documentation sites.
 
 Pull requests validate the site but cannot deploy it. A push to `main` or a
 manual workflow run on `main` publishes the validated artifact through GitHub
