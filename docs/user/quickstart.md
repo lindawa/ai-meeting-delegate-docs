@@ -112,3 +112,5 @@ they are not sent to everyone selected for keyword alerts.
 
 For missing DMs, start with [troubleshooting](user-guide.md#troubleshooting).
 Continue with the [User Guide](user-guide.md) or [Privacy & Trust](privacy.md).
+For feedback, see [Support](support.md); see [Release Notes](release-notes.md)
+for documentation updates and verified application release information.

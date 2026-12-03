@@ -153,6 +153,9 @@ Feedback text, attachments, and optional diagnostics are separate from routine
 meeting capture. Review everything you submit. A screenshot or free-text report
 can unintentionally disclose a real meeting, customer information, or credentials,
 even when additional connection diagnostics are not selected.
+Screenshots and connection diagnostics are optional. Scrub sensitive information
+before sending; see [Support](support.md) for the feedback flow and separate
+private security route.
 
 Operational and adoption records may be associated with a user, workspace,
 delegation, or event time; they are not necessarily anonymous merely because
@@ -221,3 +224,4 @@ support report. Use only a sanitized symptom for a public documentation question
 report access issues, security concerns, or sensitive requests privately.
 
 Return to the [User Guide](user-guide.md) or [Quickstart](quickstart.md).
+See [Release Notes](release-notes.md) for documentation updates and application release boundaries.
