@@ -7,7 +7,7 @@ import ipaddress
 import re
 import shutil
 import tempfile
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -19,6 +19,8 @@ PAGES = {
     "quickstart.md": ("index.html", "Quickstart"),
     "user-guide.md": ("user-guide.html", "User Guide"),
     "privacy.md": ("privacy.html", "Privacy & Trust"),
+    "support.md": ("support.html", "Support"),
+    "release-notes.md": ("release-notes.html", "Release Notes"),
 }
 ASSETS = (
     "assets/docs.css",
@@ -30,13 +32,30 @@ PUBLIC_URLS = {
     "https://github.com/lindawa/ai-meeting-delegate-docs",
     "https://lindawa.github.io/ai-meeting-delegate-docs/",
 }
+PUBLIC_CONTACT_EMAIL = "lindawa@cisco.com"
+PUBLIC_CONTACT_MAILTO = f"mailto:{PUBLIC_CONTACT_EMAIL}"
 
 
 def check_public_text(text: str) -> None:
     """Catch common accidental private details; publication still needs review."""
-    for email in re.findall(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", text):
-        if email != "user@example.com":
-            raise ValueError("Only the fictitious user@example.com email is allowed")
+    # Remove Markdown delimiters without losing adjacent text or link attributes.
+    children = MarkdownIt("commonmark", {"html": False}).parseInline(text)[0].children or []
+    email_text = "".join(
+        "\n" if child.type in {"softbreak", "hardbreak"} else child.content
+        for child in children
+    )
+    email_text += "\n" + "\n".join(
+        str(value) for child in children for value in child.attrs.values()
+    )
+    for email in re.findall(
+        r'''(?:"(?:[^"\\\r\n]|\\.)*"|[\w.!#$%&'*+/=?^`{|}~-]+)@[\w.-]+\.[\w-]+''',
+        unescape(email_text),
+    ):
+        if email not in {"user@example.com", PUBLIC_CONTACT_EMAIL}:
+            raise ValueError("Only the fictitious example and expressly authorized contact email are allowed")
+    for link in re.findall(r"\bmailto:[^\s<>()\"'`]*", text, re.IGNORECASE):
+        if link != PUBLIC_CONTACT_MAILTO:
+            raise ValueError("Only the exact authorized contact mailto is allowed, without query or fragment")
     for address in re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", text):
         try:
             public = ipaddress.ip_address(address).is_global
@@ -163,7 +182,7 @@ def validate_pages(pages: dict[str, str]) -> None:
         parsed[filename] = parser
     for filename, parser in parsed.items():
         for link in parser.links:
-            if link in PUBLIC_URLS:
+            if link in PUBLIC_URLS or link == PUBLIC_CONTACT_MAILTO:
                 continue
             parts = urlsplit(link)
             path = unquote(parts.path)
@@ -233,7 +252,7 @@ def main() -> None:
         build(ROOT / "docs" / "user", args.output)
     except (ValueError, OSError) as error:
         parser.exit(1, f"Documentation build failed: {error}\n")
-    print(f"Built three guides and four local assets in {args.output}")
+    print(f"Built {len(PAGES)} pages and {len(ASSETS)} local assets in {args.output}")
 
 
 if __name__ == "__main__":

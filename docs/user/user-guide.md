@@ -234,6 +234,8 @@ capture status and host admission. Ask the administrator about worker or
 transcription availability if it does not recover.
 For failed saves, keep the section open, correct validation errors, and retry.
 If settings cannot load, retry loading before editing; do not assume blank fields
-represent your saved settings. Report persistent failures privately to support.
+represent your saved settings. Report persistent failures using [Support](support.md),
+with sensitive concerns kept on the separate private route described there.
 
 Return to the [Quickstart](quickstart.md) or read [Privacy & Trust](privacy.md).
+See [Release Notes](release-notes.md) for documentation and application release boundaries.

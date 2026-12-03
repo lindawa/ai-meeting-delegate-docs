@@ -8,6 +8,10 @@
   summary delivery, AI providers, and troubleshooting.
 - [Privacy & Trust](docs/user/privacy.md): data processing, recipient boundaries,
   retention, deletion, and responsible use.
+- [Support](docs/user/support.md): feedback steps, the product contact, private
+  security reporting, and deployment responsibilities.
+- [Release Notes](docs/user/release-notes.md): documentation updates kept separate
+  from verified application releases.
 
 **Configure and save keywords, subscribers, and DM delivery before delegating.**
 Select and review the intended subscribers for each meeting. Summary delivery
@@ -32,10 +36,22 @@ python scripts/build-user-docs.py
 ```
 
 Open `_site/index.html` locally. Markdown files are the source for both GitHub
-reading and the website. Only the three guides and four allowlisted assets are
+reading and the website. Only the five pages and four allowlisted assets are
 published. The builder rejects unapproved links, missing images, and common
 private-data patterns. Review all text and screenshots before publication;
 automated checks cannot prove an image contains no private information.
+
+The sole authorized real contact is Linda Wang, Product owner and builder,
+`lindawa@cisco.com`, with the exact link `mailto:lindawa@cisco.com`. All other real
+email addresses and mailto variants, including query strings and fragments,
+remain denied. `user@example.com` remains a fictitious example; do not broaden
+the contact exception to a domain allowlist.
+
+Release notes must distinguish documentation updates from application releases.
+Only verified, released application changes belong in application entries, with
+an application version, release date, and New/Fixed sections. Do not fabricate
+application history. Automatic release-note publication is pending workflow
+approval; this change does not enable it.
 
 Pull requests validate the site but cannot deploy it. A push to `main` or a
 manual workflow run on `main` publishes the validated artifact through GitHub
