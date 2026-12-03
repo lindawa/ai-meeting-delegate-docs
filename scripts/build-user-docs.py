@@ -65,10 +65,25 @@ def read_source(source: Path, name: str) -> bytes:
 
 
 def document(source: str) -> str:
-    markdown = MarkdownIt("commonmark", {"html": False})
+    markdown = MarkdownIt("commonmark", {"html": False}).enable("table")
+
+    def table_open(tokens, index, options, env):
+        return '<div class="table-scroll" role="region" aria-label="Data handling details" tabindex="0">\n<table>\n'
+
+    def table_close(tokens, index, options, env):
+        return "</table>\n</div>\n"
+
+    markdown.renderer.rules["table_open"] = table_open
+    markdown.renderer.rules["table_close"] = table_close
     tokens = markdown.parse(source)
     slugs: dict[str, int] = {}
     for index, token in enumerate(tokens):
+        if token.type in {"th_open", "td_open"}:
+            alignment = token.attrs.pop("style", "").removeprefix("text-align:")
+            if alignment in {"left", "center", "right"}:
+                token.attrSet("class", f"align-{alignment}")
+            if token.type == "th_open":
+                token.attrSet("scope", "col")
         if token.type == "heading_open":
             heading = tokens[index + 1].content.lower()
             base = re.sub(r"[^a-z0-9 -]", "", heading).replace(" ", "-") or "section"

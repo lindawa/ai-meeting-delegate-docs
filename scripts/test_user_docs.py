@@ -106,6 +106,18 @@ class BuilderTests(unittest.TestCase):
         self.assertIn('aria-current="page"', html)
         self.assertIn('href="#main"', html)
 
+    def test_data_tables_are_accessible_and_do_not_require_inline_styles(self):
+        with (self.source / "privacy.md").open("a") as source:
+            source.write("\n| Information | Purpose |\n| :--- | ---: |\n| Account | Access |\n")
+        self.build()
+        markup = (self.output / "privacy.html").read_text()
+        self.assertIn('class="table-scroll"', markup)
+        self.assertIn('aria-label="Data handling details"', markup)
+        self.assertIn('tabindex="0"', markup)
+        self.assertIn('scope="col"', markup)
+        self.assertIn("<table>", markup)
+        self.assertNotIn('style="', markup)
+
     def test_broken_or_unapproved_links_and_images_fail_closed(self):
         for markdown in (
             "[Missing](missing.md)", "[Anchor](user-guide.md#missing)",
@@ -161,6 +173,24 @@ class BuilderTests(unittest.TestCase):
 
 
 class RepositoryDocsTests(unittest.TestCase):
+    def test_privacy_preserves_detailed_data_handling_boundaries(self):
+        source = (ROOT / "docs/user/privacy.md").read_text().lower()
+        for heading in (
+            "## information categories and purposes",
+            "## processing lifecycle",
+            "## hosting and provider boundaries",
+            "## capture is not the same as recording",
+            "## protection of stored information",
+            "## feedback and operational records",
+            "## retention and deletion",
+        ):
+            with self.subTest(heading=heading):
+                self.assertIn(heading, source)
+        self.assertIn("not necessarily anonymous", source)
+        self.assertIn("turning off webex recording or transcription", source)
+        self.assertIn("not a universal stop-capture control", source)
+        self.assertIn("infrastructure encryption", source)
+
     def test_all_pages_declare_light_and_dark_system_support(self):
         with tempfile.TemporaryDirectory() as output:
             site = Path(output) / "site"

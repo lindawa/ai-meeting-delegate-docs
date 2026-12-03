@@ -43,7 +43,7 @@
 body { margin: 0; }
 a { color: var(--link); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 a:hover { color: var(--link-hover); }
-a:focus-visible, main:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .docs-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
 .sidebar { padding: 32px 24px; border-right: 1px solid var(--border); background: var(--surface); }
 .product-name { display: block; color: var(--text); font-size: 20px; line-height: 1.35; font-weight: 700; text-decoration: none; }
@@ -60,6 +60,13 @@ h2 { font-size: 23px; margin: 44px 0 16px; padding-top: 12px; border-top: 1px so
 h3 { font-size: 18px; margin: 28px 0 10px; }
 p, li, td, th { overflow-wrap: anywhere; }
 p { margin: 16px 0; }
+.table-scroll { max-width: 100%; overflow-x: auto; margin: 24px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 12px; border: 1px solid var(--border); vertical-align: top; text-align: left; }
+th { background: var(--surface); }
+.align-left { text-align: left; }
+.align-center { text-align: center; }
+.align-right { text-align: right; }
 li { margin: 8px 0; }
 ul, ol { padding-left: 26px; }
 img { display: block; width: auto; max-width: 100%; height: auto; margin: 24px 0 12px; border: 1px solid var(--image-border); border-radius: 4px; }
@@ -85,6 +92,7 @@ footer { border-top: 1px solid var(--border); margin-top: 48px; padding-top: 20p
   :root {
     color-scheme: light;
     --background: #ffffff;
+    --surface: #f6f8fa;
     --text: #24292f;
     --muted: #57606a;
     --border: #d8dee4;
@@ -100,4 +108,6 @@ footer { border-top: 1px solid var(--border); margin-top: 48px; padding-top: 20p
   .docs-layout { display: block; }
   main { max-width: none; padding: 0; }
   img { break-inside: avoid; }
+  .table-scroll { overflow: visible; }
+  tr { break-inside: avoid; }
 }
