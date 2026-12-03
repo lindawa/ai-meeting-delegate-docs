@@ -96,7 +96,7 @@ def page(body: str, filename: str, title: str) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>{escape(title)} | AI Meeting Delegate</title>
   <link rel="stylesheet" href="assets/docs.css">

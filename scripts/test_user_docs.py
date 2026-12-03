@@ -161,6 +161,24 @@ class BuilderTests(unittest.TestCase):
 
 
 class RepositoryDocsTests(unittest.TestCase):
+    def test_all_pages_declare_light_and_dark_system_support(self):
+        with tempfile.TemporaryDirectory() as output:
+            site = Path(output) / "site"
+            load_builder().build(ROOT / "docs" / "user", site)
+            for filename in PAGES.values():
+                with self.subTest(filename=filename):
+                    markup = (site / filename).read_text()
+                    self.assertIn('<meta name="color-scheme" content="light dark">', markup)
+                    self.assertNotIn("<script", markup)
+
+    def test_styles_follow_device_theme_without_changing_capture_images(self):
+        css = (ROOT / "docs/user/assets/docs.css").read_text()
+        self.assertIn("@media (prefers-color-scheme: dark)", css)
+        self.assertIn("background: var(--background)", css)
+        self.assertIn("color: var(--text)", css)
+        self.assertNotIn("invert(", css)
+        self.assertIn("@media print", css)
+
     def test_nudge_toggle_limitation_is_explicit(self):
         guide = (ROOT / "docs/user/user-guide.md").read_text().lower()
         self.assertIn("toggle is not currently enforced", guide)

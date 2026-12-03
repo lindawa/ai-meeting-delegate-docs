@@ -16,6 +16,11 @@ and in-app nudges do not replace live keyword alert subscriptions.
 Ask your administrator for the application URL. This repository hosts public
 documentation, not the application. Screenshots use fictitious example data.
 
+The website follows your device's light/dark appearance automatically, including
+changes made while a page is open. No script, cookie, or saved theme preference
+is needed. Screenshots retain their original appearance; printed pages use a
+light background.
+
 ## Maintain the Guides
 
 Requirements: Python 3.11 or later.
