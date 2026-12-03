@@ -1,0 +1,40 @@
+# AI Meeting Delegate Documentation
+
+[Open the documentation hub](https://lindawa.github.io/ai-meeting-delegate-docs/).
+
+- [Quickstart](docs/user/quickstart.md): sign in, configure keywords and
+  subscribers, enable Webex DM delivery, and delegate a test meeting.
+- [User Guide](docs/user/user-guide.md): settings, meeting workflows,
+  summary delivery, AI providers, and troubleshooting.
+- [Privacy & Trust](docs/user/privacy.md): data processing, recipient boundaries,
+  retention, deletion, and responsible use.
+
+**Configure and save keywords, subscribers, and DM delivery before delegating.**
+Select and review the intended subscribers for each meeting. Summary delivery
+and in-app nudges do not replace live keyword alert subscriptions.
+
+Ask your administrator for the application URL. This repository hosts public
+documentation, not the application. Screenshots use fictitious example data.
+
+## Maintain the Guides
+
+Requirements: Python 3.11 or later.
+
+```bash
+python -m pip install -r docs/user/requirements.txt
+python -m unittest discover -s scripts -p "test_user_docs.py"
+python scripts/build-user-docs.py
+```
+
+Open `_site/index.html` locally. Markdown files are the source for both GitHub
+reading and the website. Only the three guides and four allowlisted assets are
+published. The builder rejects unapproved links, missing images, and common
+private-data patterns. Review all text and screenshots before publication;
+automated checks cannot prove an image contains no private information.
+
+Pull requests validate the site but cannot deploy it. A push to `main` or a
+manual workflow run on `main` publishes the validated artifact through GitHub
+Pages. The repository must use **Settings > Pages > Source: GitHub Actions**.
+
+Do not add application code, deployment configuration, credentials, real
+meeting content, participant information, or private access instructions here.

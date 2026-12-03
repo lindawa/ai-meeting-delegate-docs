@@ -1,0 +1,6 @@
+_site/
+__pycache__/
+*.pyc
+output/
+.playwright-cli/
+.DS_Store
